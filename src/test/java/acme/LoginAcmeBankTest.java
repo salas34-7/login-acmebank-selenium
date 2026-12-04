@@ -1,5 +1,6 @@
 package acme;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -66,5 +67,13 @@ class LoginAcmeBankTest {
         Thread.sleep(2000);
 
         assertEquals("Todos los campos son obligatorios", mensaje);
+    }
+
+    @AfterEach
+    void tearDown() {
+        // Cerrar la sesión del navegador
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
