@@ -43,4 +43,17 @@ class LoginAcmeBankTest {
 
         assertEquals("Bienvenido, admin", mensaje);
     }
+
+    @Test
+    @DisplayName("Escenario 2 - Credenciales inválidas")
+    void shouldShowInvalidCredentialsMessageWhenCredentialsAreWrong() throws InterruptedException {
+        driver.findElement(By.id("username")).sendKeys("usuario");
+        driver.findElement(By.id("password")).sendKeys("clave");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        Thread.sleep(2000);
+
+        assertEquals("Credenciales inválidas", mensaje);
+    }
 }
